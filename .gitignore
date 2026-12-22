@@ -227,3 +227,6 @@ data/
 
 # a file macOS creates in folder
 .DS_Store
+
+# private instructions for Claude, not for GitHub
+CLAUDE.md
