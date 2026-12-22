@@ -11,9 +11,6 @@ SMARD_SERIES_IDS = {
 
 
 def fetch_week_starts(series_id):
-    # build the index URL: {base}/{series_id}/DE/index_hour.json
-    # download it, stop if it failed
-    # return the "timestamps" list
     index_url =f"{SMARD_BASE_URL}/{series_id}/DE/index_hour.json"
     
     response = requests.get(index_url, timeout=30)
