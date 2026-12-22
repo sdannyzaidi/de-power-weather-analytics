@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# data folder, where the downloads will go
+data/
+
+# a file macOS creates in folder
+.DS_Store
