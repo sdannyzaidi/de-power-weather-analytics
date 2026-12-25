@@ -1,7 +1,9 @@
+import time
 import requests
 from db import get_connection
 
 SMARD_BASE_URL = "https://www.smard.de/app/chart_data"
+START_WEEK_MS = 1735513200000  # Monday 30 December 2024, 00:00 Berlin time
 SMARD_SERIES_IDS = {
     "price": 4169,
     "solar": 4068,
@@ -41,11 +43,14 @@ def fetch_hourly_values(series_id, week_start_ms):
 def main():
     for name, series_id in SMARD_SERIES_IDS.items():
         week_starts = fetch_week_starts(series_id)
-        hourly_values = fetch_hourly_values(series_id, week_starts[-2])
-        print(name, len(week_starts), len(hourly_values), hourly_values[0])
+        week_starts = [val for val in week_starts if val >= START_WEEK_MS]
+        print(name, len(week_starts))
+        
         with get_connection() as conn:
-            save_hourly_values(conn, series_id, hourly_values)
-        break  # stage 1: only load prices
+            for week_start_ms in week_starts:
+                hourly_values = fetch_hourly_values(series_id, week_start_ms)
+                save_hourly_values(conn, series_id, hourly_values)
+                time.sleep(0.2)
 
 if __name__ == "__main__":
     main()
