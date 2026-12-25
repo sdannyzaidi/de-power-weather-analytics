@@ -36,7 +36,6 @@ ORDER BY day_type;
 --   Most expensive month on average: FEB       (128.52 €/MWh)
 --   Month with the lowest single price: MAY    (-250.32 €/MWh)
 --   Is that also the cheapest month on average? NO
---   Possible explanation: Mostly likely because the demand for May was lower than June even when the solar production was higher in June
 --   Possible explanation: may be linked to lower demand and higher solar output in summer.
 --   Checked: June vs. February: demand 48,998 vs. 59,624 MWh, solar 14,633 vs. 4,492 MWh.
 --   Lowest price: Sunday 11 May, 13:00, when solar (44,042 MWh) was above demand (40,144 MWh).
