@@ -3,7 +3,7 @@
 -- Question: how do prices change by month?
 SELECT
     EXTRACT(MONTH FROM sh.ts_utc AT TIME ZONE 'Europe/Berlin') AS berlin_month,
-    COUNT(*) AS record_count,
+    COUNT(*) AS total_hours,
     ROUND(AVG(sh.value), 2) AS average_price,
     MIN(sh.value) AS lowest_price,
     MAX(sh.value) AS highest_price
@@ -20,7 +20,7 @@ SELECT
 		WHEN EXTRACT(ISODOW FROM sh.ts_utc AT TIME ZONE 'Europe/Berlin') IN (6, 7) THEN 'Weekend'
 		ELSE 'Weekday'
 	END AS day_type,
-    COUNT(*) AS record_count,
+    COUNT(*) AS total_hours,
     ROUND(AVG(sh.value), 2) AS average_price
 FROM raw.smard_hourly AS sh
 WHERE sh.series_id = 4169

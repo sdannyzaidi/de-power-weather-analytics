@@ -1,7 +1,7 @@
 -- Question: which hours of the day had the lowest average price in 2025?
 SELECT
     EXTRACT(HOUR FROM sh.ts_utc AT TIME ZONE 'Europe/Berlin') AS berlin_hour,
-    COUNT(*) AS record_count,
+    COUNT(*) AS total_hours,
     ROUND(AVG(sh.value), 2) AS average_price
 FROM raw.smard_hourly AS sh
 WHERE sh.series_id = 4169
