@@ -13,7 +13,6 @@ SMARD_SERIES_IDS = {
 }
 
 def save_hourly_values(conn, series_id, hourly_values):
-    # build a list of rows: (series_id, timestamp, value) for each pair
     rows = [(series_id, timestamp, value) for timestamp, value in hourly_values]
     INSERT_HOULRLY_VALUES = """
         INSERT INTO raw.smard_hourly (series_id, ts_utc, value)
